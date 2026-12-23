@@ -1,20 +1,66 @@
 # 《街角的它们：流浪动物救助融合新闻H5》修改说明
 
-在线地址（GitHub Pages，无平台角标）：<https://1906-ds.github.io/stray-animal-h5/>
-
 ## 1. 文件结构
 
 ```
 stray-animal-h5/
-├── index.html          # 页面结构（章节、封面SVG、游戏容器、来源列表）
-├── style.css           # 全部样式（主题色、版式、游戏界面）
+├── index.html          # 页面结构（九个章节、封面、短片与图表容器、游戏容器、来源列表）
+├── style.css           # 主样式（主题色、版式、游戏界面）
+├── gallery.css         # 「现场影像」相册与照片放大层、封面主图的样式
+├── extra.css           # 「现场短片」播放器与「数据观察」数字卡、图表卡、图例的样式
+├── gallery.js          # 现场照片数据（PHOTOS）+ 滑动相册、点击放大交互
+├── charts.js           # 数据章节：DATA 数值 + 手写 SVG 图表 + 点击解读 + 短片播放层
 ├── app.js              # 救助流程数据、热点提示、分享文案、环境音合成
 ├── game.js             # 新闻游戏《小猫接食》（Canvas）
-├── README.md           # 本说明文件
+├── README_修改说明.md  # 本说明文件
+├── photos/             # 现场照片原图（已压到长边1400，供本地替换/另存用）
 └── screenshots/        # 截图存放目录
 ```
 
-本项目没有使用 React、Vue、jQuery 或其他前端框架，也不需要安装依赖；**没有外部图片、字体、音频文件**（环境音由浏览器实时合成）。直接用浏览器打开 `index.html` 即可预览，四个文件必须放在同一层目录。
+本项目没有使用 React、Vue、jQuery 或其他前端框架，也不需要安装依赖；**页面不依赖任何本地图片、字体、音频文件**（环境音由浏览器实时合成，照片走图床直链）。直接用浏览器打开 `index.html` 即可预览，八个文件必须放在同一层目录。
+
+在线地址（GitHub Pages，无平台角标）：<https://1906-ds.github.io/stray-animal-h5/>
+
+### 1.1 现场照片怎么换
+照片全部写在 `gallery.js` 顶部的 `PHOTOS` 数组里，每一项三个字段：
+
+```js
+{ src:'图片直链', title:'小标题', caption:'图说文字' }
+```
+
+- 换图：把新图上传到任意图床（或你自己的 GitHub 仓库 `photos/` 目录），把直链填进 `src`。
+- 增删：直接增删数组里的 `{}` 对象，页面卡片数、底部圆点、`共 N 张` 会自动跟着变。
+- `photos/` 目录里是同一批照片的本地备份（长边 1400 像素），网页版用的是同图的上传直链，二者内容一致。
+
+在线地址（GitHub Pages，无平台角标）：<https://1906-ds.github.io/stray-animal-h5/>
+
+### 1.2 现场短片怎么换
+短片在 `index.html` 搜索 `现场短片`，是一个原生 `<video>`：
+
+```html
+<video id="clipVideo" playsinline preload="metadata" controls poster="封面图直链">
+  <source src="视频直链.mp4" type="video/mp4">
+</video>
+```
+
+- 换视频：把 mp4 传到任意图床/CDN（或自己仓库），把直链填进 `<source src>`；封面图填进 `poster`。
+- 建议规格：竖版 9:16，720×1280，H.264 + AAC，25 MB 以内（当前版本 37 秒、2.5 MB）。
+- 播放按钮与遮罩在 `extra.css` 的 `.clip-layer / .clip-play`，点击后淡出的逻辑在 `charts.js` 的 `mountClip()`。
+- 字幕、编号、环境声都烘在视频里，网页端不再另外加载字幕文件。
+
+### 1.3 数据图表怎么改
+`charts.js` 顶部是 `DATA`，三个数组分别对应三张图：
+
+```js
+dogCat:     [{ key:'dog', label:'犬', v:5258, color:'#e8895b', d:'点击后显示的解读' }, ...]
+homeCat:    [{ key:'urban', label:'城镇家猫', v:3787, ... }, ...]
+fromWhere:  [{ key:'buy', label:'购买', v:67.2, exact:true, ... }, ...]
+```
+
+- `v` 改数值，`label` 改行标签，`d` 改点击后的解读文字，`color` 改颜色。
+- `low:true` 表示“原文只给出区间上限（低于 20%）”，条形会画到 20% 并标注“低于 20%”。
+- 图表是手写 SVG，没有引任何图表库；坐标范围在 `chartBars` / `chartRows` 的 `max` 参数里。
+- 大数字卡在 `index.html` 的「数据观察」段落里，直接改文字即可。
 
 ## 2. 常见修改入口
 
@@ -25,8 +71,20 @@ stray-animal-h5/
 - 封面主标题：`<h1>...</h1>`
 - 封面导语：`class="lead"` 的段落
 
+### 2.1.1 换封面主图
+封面主图在 `index.html` 搜索 `封面主图`，结构是：
+
+```html
+<figure class="hero-photo">
+  <img src="照片直链" alt="替代文字" />
+  <figcaption>图说文字</figcaption>
+</figure>
+```
+
+换图只改 `src` 里的直链；比例默认 2.01:1（样式在 `gallery.css` 的 `.hero-photo img` 里，`aspect-ratio:201/100`，改这两个数字可换比例，`object-fit:cover` 会自动裁切不变形）。
+
 ### 2.2 修改整体配色
-在 `style.css` 第 1 行搜索 `可修改主题色`，修改 CSS 变量即可统一更换颜色：
+搜索 `可修改主题色`，修改 CSS 变量即可统一更换颜色：
 
 ```css
 :root{
@@ -40,7 +98,7 @@ stray-animal-h5/
 ```
 
 ### 2.3 修改救助流程
-在 `app.js` 搜索 `救助流程数据`，修改 `rescueSteps` 数组：
+搜索 `救助流程数据`，修改 `rescueSteps` 数组：
 
 ```js
 const rescueSteps=[
@@ -53,7 +111,7 @@ const rescueSteps=[
 
 游戏是用 Canvas 手写的街机式小游戏：玩家操控小猫左右移动，接住从街角上方掉落的食物。难度与食物配置在 `app.js`（搜索 `GAME_CONFIG` 与 `ITEMS`），绘制与运行逻辑在 `game.js`。
 
-**（1）改难度**——`app.js` 中搜索 `GAME_CONFIG`：
+**（1）改难度**——搜索 `GAME_CONFIG`：
 
 ```js
 const GAME_CONFIG={
@@ -67,7 +125,7 @@ const GAME_CONFIG={
 };
 ```
 
-**（2）改食物**——`app.js` 中搜索 `ITEMS`，每个食物对象包含：
+**（2）改食物**——搜索 `ITEMS`，每个食物对象包含：
 
 - `label`：显示在圆球上的文字（建议 2~3 个字）
 - `type`：`'good'` 加分，`'bad'` 扣一颗爱心
@@ -76,19 +134,17 @@ const GAME_CONFIG={
 
 新增食物时复制一个对象改字段即可，游戏会自动随机抽取；删掉对象即不再出现。
 
-**（3）改小猫造型**——`game.js` 中搜索 `drawCat()`，里面是身体、头、耳朵、眼睛、胡须、张嘴动作的 Canvas 绘制代码，调整坐标或颜色即可换风格。背景街景在 `drawSceneBg()` 中修改。
+**（3）改小猫造型**——搜索 `drawCat()`，里面是身体、头、耳朵、眼睛、胡须、张嘴动作的 Canvas 绘制代码，调整坐标或颜色即可换风格。背景街景在 `drawSceneBg()` 中修改。
 
 **（4）调操作手感**——触摸/鼠标跟随在 `pointerToX()`；按住按钮移动的步速在 `update()` 里的 `state.playerX+=state.dir*260*dt`（260 可改）。键盘方向键与 A/D 也已支持。
 
 **（5）调试**——浏览器控制台可用 `STRAY_GAME.state` 查看分数、爱心、道具列表，`STRAY_GAME.start()` 直接开始一局。
 
-**（6）改环境音**——`app.js` 中搜索 `AMBIENCE`，可改 `volume`（音量）、`notes`（音高数组）、`gapMin/gapMax`（两次音型的间隔毫秒）。
-
 ### 2.5 修改公开资料来源
-在 `index.html` 搜索 `公开资料来源`，在 `sources` 列表中替换或新增链接。建议保留原文标题、发布机构和访问日期，避免来源标注不清。
+搜索 `公开资料来源`，在 `sources` 列表中替换或新增链接。建议保留原文标题、发布机构和访问日期，避免来源标注不清。
 
 ### 2.6 修改分享文案
-在 `app.js` 搜索 `分享文案`，修改 `quotes` 数组中的句子。
+搜索 `分享文案`，修改 `quotes` 数组中的句子。
 
 ## 3. 交互与融合设计对应
 
@@ -109,10 +165,20 @@ const GAME_CONFIG={
 - 公开事实和专业建议以页末标注来源为准；后期修改时不要加入无法核实的统计数字。
 - 公益表达应保持中性、克制，避免渲染虐猫虐狗等刺激性画面，也避免把责任简单归因于某个群体。
 
-## 5. 已经完成的正式部署（无水印）
+## 5. 后期打包建议
+
+如果需要提交课程作业，可以：
+
+1. 用浏览器打开 `index.html`，确认页面和游戏正常；
+2. 逐页截图，放入 `screenshots/`；
+3. 把 `index.html`、`style.css`、`app.js`、`game.js` 和本说明一起压缩为 ZIP；
+4. 在线链接直接提交下面这个地址。
+
+## 6. 已经完成的正式部署（无水印）
 
 - 在线地址：<https://1906-ds.github.io/stray-animal-h5/>
 - 代码仓库：<https://github.com/1906-ds/stray-animal-h5>
+- 二维码：项目根目录的 `h5二维码_GitHub版.png` 与 `h5二维码_GitHub版_卡片.png`
 
 这是 GitHub Pages 免费静态托管，页面外层不会出现“豆包AI生成”角标。以后修改内容有两种方式：
 
@@ -124,8 +190,9 @@ const GAME_CONFIG={
 ### 其他可选托管方式
 
 1. **Netlify Drop**：打开 app.netlify.com/drop，把整个 `stray-animal-h5` 文件夹拖进去，得到 `*.netlify.app` 链接。
-2. **Gitee Pages**：新建仓库上传文件，开启 Pages 服务（需实名），得到 `用户名.gitee.io/仓库名`。
-3. **学校 / 单位服务器或对象存储**：上传到静态网站目录，首页设为 `index.html`。
+2. **Vercel**：注册后新建项目，上传文件夹或连接 Git 仓库。
+3. **Gitee Pages**：新建仓库上传文件，开启 Pages 服务（需实名），得到 `用户名.gitee.io/仓库名`。
+4. **学校 / 单位服务器或对象存储**：上传到静态网站目录，首页设为 `index.html`。
 
 注意事项：
 
