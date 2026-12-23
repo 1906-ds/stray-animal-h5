@@ -47,3 +47,8 @@
   .num-card b{font-size:26px}
   .num-card:first-child b{font-size:30px}
 }
+
+/* 封面：短片入口文字链 */
+.cover-link{margin:-2px 0 6px}
+.cover-link a{font-size:13.5px;color:var(--green);text-decoration:none;border-bottom:1px dashed var(--line);padding-bottom:2px}
+.cover-link a:hover{color:var(--orange);border-color:var(--orange)}
