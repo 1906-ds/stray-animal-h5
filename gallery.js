@@ -1,6 +1,6 @@
 /* ===== gallery.js：现场影像滑动相册 + 点击放大 =====
    修改照片只看下面的 PHOTOS 数组：title 是小标题，caption 是图说，src 是图片地址。
-   想换图：把新图上传到任意图床，把地址填进 src 即可；增删对象会自动调整圆点和计数。
+   想换图：把新图上传到任意图床拿到直链，把地址填进 src 即可；增删对象会自动调整圆点和计数。
 */
 const PHOTOS=[
   {
@@ -24,7 +24,7 @@ const PHOTOS=[
     caption:'寄养点外的木桌上，两只猫摊开四肢睡着，桌下还有一只在打盹。有人照看的日子，它们才敢这样睡。'
   },
   {
-    src:'https://aka.doubaocdn.com/s/TDKyKOY9FP',
+    src:'https://aka.doubaocdn.com/s/vPW4T1GRaE',
     title:'院门口的那条链子',
     caption:'村里常见的看家狗，被铁链拴在院门口，见人便摇尾巴。它们不算严格意义上的流浪动物，却同样需要免疫与绝育。'
   },
