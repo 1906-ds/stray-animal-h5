@@ -134,12 +134,12 @@
         requestAnimationFrame(step);
       });
     }
-    var sec = document.getElementById('data');
-    if (sec && 'IntersectionObserver' in window) {
+    var cards = document.querySelectorAll('.chart-card');
+    if (cards.length && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { if (en.isIntersecting) { grow(); io.disconnect(); } });
-      }, { threshold: 0.25 });
-      io.observe(sec);
+      }, { threshold: 0.25, rootMargin: '0px 0px -60px 0px' });
+      Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
     } else { grow(); }
   }
 
