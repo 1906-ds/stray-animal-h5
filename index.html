@@ -7,22 +7,25 @@
 <!--
   ============================================================
   项目名称：城市流浪动物救助融合新闻 H5
-  作品形式：多文件 H5（index.html + style.css + app.js + game.js），无需构建工具
+  作品形式：多文件 H5（index.html + style.css + gallery.css + app.js + gallery.js + game.js），无需构建工具
   后期修改入口：
   1. 页面标题、导语：搜索“封面章节”
-  2. 主题色：搜索“可修改主题色”（style.css 第 1 行）
-  3. 游戏参数：搜索“GAME_CONFIG / ITEMS”（app.js）
-  4. 资料来源：搜索“公开资料来源”
-  5. 救助流程：搜索“救助流程数据”（app.js）
+  2. 主题色：搜索“可修改主题色”
+  3. 现场照片与图说：gallery.js 里的 PHOTOS 数组
+  4. 游戏参数：搜索“GAME_CONFIG / ITEMS”
+  5. 资料来源：搜索“公开资料来源”
+  6. 救助流程：搜索“救助流程数据”
   ============================================================
 -->
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gallery.css">
 </head>
 <body>
 <div class="phone">
 <nav aria-label="H5导航">
   <div class="nav-inner">
     <span class="brand">街角的它们</span>
+    <a href="#photos">现场影像</a>
     <a href="#story">报道观察</a>
     <a href="#flow">救助流程</a>
     <a href="#facts">科学常识</a>
@@ -36,7 +39,7 @@
 <section id="cover" class="reveal in">
   <span class="eyebrow">融合新闻实验 · 动物福利 × 公共卫生 × 社区治理</span>
   <h1>街角的它们：善意如何变成有边界的科学救助</h1>
-  <p class="lead">城市流浪动物救助不只是“喂一顿饭”。它需要安全观察、医疗防疫、适龄绝育、领养评估与社区共管。本报道用图文、流程信息图和互动游戏，梳理科学救助的基本路径。</p>
+  <p class="lead">城市流浪动物救助不只是“喂一顿饭”。它需要安全观察、医疗防疫、适龄绝育、领养评估与社区共管。本报道用现场影像、图文、流程信息图和互动游戏，梳理科学救助的基本路径。</p>
   <svg class="hero-svg" viewBox="0 0 480 250" role="img" aria-label="救助主题插画：猫、狗、食盆和爱心">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe8d6"/><stop offset="1" stop-color="#fff8f1"/></linearGradient>
@@ -62,15 +65,30 @@
     <ellipse cx="240" cy="196" rx="110" ry="12" fill="#f1d9ca"/>
   </svg>
   <div class="btn-row">
-    <button class="btn" onclick="location.hash='#story'">阅读报道</button>
+    <button class="btn" onclick="location.hash='#photos'">看现场影像</button>
     <button class="btn ghost" onclick="location.hash='#game'">直接玩小猫接食</button>
   </div>
-  <p class="muted">滑动浏览 · 点击流程节点 · 在游戏中判断科学投喂方式</p>
+  <p class="muted">滑动浏览 · 点开照片看大图 · 在游戏中判断科学投喂方式</p>
+</section>
+
+<!-- ===== 现场影像：照片与图说在 gallery.js 的 PHOTOS 数组中修改 ===== -->
+<section id="photos" class="reveal">
+  <span class="eyebrow">01 现场影像</span>
+  <h2>它们都在等一个家</h2>
+  <p>下面这组照片来自本次报道的现场记录：烟台市区一处商场中庭的领养日活动、市区救助点，以及志愿者进村走访的途中。左右滑动浏览，点击任意一张可放大看完整图说。</p>
+  <div class="gallery-wrap">
+    <div class="gallery" id="photoTrack" tabindex="0" aria-label="现场影像，可左右滑动查看"></div>
+    <div class="gallery-foot">
+      <span class="gallery-hint">← 左右滑动 〉共 <b id="photoTotal">9</b> 张 · 点击可放大</span>
+      <div class="dots" id="photoDots" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="muted">图片说明：现场影像由课程实践记录整理，未对动物做追逐、抱持等干扰性拍摄；涉及伤情与用药的画面仅作记录，具体处置应由执业兽医判断。若其中包含他人拍摄的照片，请在此处补充署名。</p>
 </section>
 
 <!-- ===== 报道观察：正文与热点提示可在这里修改 ===== -->
 <section id="story" class="reveal">
-  <span class="eyebrow">01 图文报道</span>
+  <span class="eyebrow">02 图文报道</span>
   <h2>善意需要边界，救助需要流程</h2>
   <p>城市里的流浪动物问题，既是动物福利议题，也关系公共卫生、社区秩序和邻里协商。一次性投喂可能缓解眼前饥饿，却难以减少无序繁殖、疾病传播和社区矛盾；可持续的救助，应当把安全、防疫、绝育、领养和社区连接纳入同一套流程。</p>
   <p>《中华人民共和国动物防疫法》第三十条提到，街道办事处、乡级人民政府组织协调居民委员会、村民委员会，做好本辖区流浪犬、猫的控制和处置，防止疫病传播。这说明流浪动物治理并非单个爱心人士的责任，而需要社区、物业、专业组织和志愿者共同参与。</p>
@@ -87,14 +105,14 @@
 
 <!-- ===== 救助流程数据：步骤标题与说明可在这里修改 ===== -->
 <section id="flow" class="reveal">
-  <span class="eyebrow">02 流程信息图</span>
+  <span class="eyebrow">03 流程信息图</span>
   <h2>一次规范救助通常经过哪些步骤？</h2>
   <p>下方流程不是固定模板，而是帮助读者理解：救助对象不同，优先级也会不同。受伤、病弱、幼崽或具有攻击性的动物，应优先联系专业救助、动物诊疗机构或社区工作人员。</p>
   <div class="steps" id="stepList"></div>
 </section>
 
 <section id="facts" class="reveal">
-  <span class="eyebrow">03 科学常识</span>
+  <span class="eyebrow">04 科学常识</span>
   <h2>哪些做法可行，哪些需要避免？</h2>
   <div class="fact-grid">
     <div class="card good">
@@ -113,7 +131,7 @@
 </section>
 
 <section id="audio" class="reveal">
-  <span class="eyebrow">04 声音片段</span>
+  <span class="eyebrow">05 声音片段</span>
   <h2>听见街角救助的安静时刻</h2>
   <p>下方环境音由浏览器实时合成：以五声音阶的轻柔音型配合低幅风声，烘托社区救助的安静氛围。它不是现场采访录音，也不包含动物叫声或诊疗信息，因此不依赖任何音频文件。</p>
   <div class="audio-box" id="audioBox">
@@ -129,7 +147,7 @@
 
 <!-- ===== 新闻游戏：小猫接食（游戏参数在 app.js 的 GAME_CONFIG / ITEMS 中修改） ===== -->
 <section id="game" class="reveal">
-  <span class="eyebrow">05 新闻游戏</span>
+  <span class="eyebrow">06 新闻游戏</span>
   <h2>小猫接食：街角科学投喂</h2>
   <p>你是这只街角小猫的“临时投喂人”。拖动猫咪接住猫粮、清水等安全食物；巧克力、洋葱、葡萄、牛奶等会扣掉一颗爱心。60 秒内看看你能接多少。</p>
 
@@ -168,7 +186,7 @@
 </section>
 
 <section id="share" class="reveal">
-  <span class="eyebrow">06 社交传播</span>
+  <span class="eyebrow">07 社交传播</span>
   <h2>把科学救助观点分享出去</h2>
   <p>点击按钮可生成一段公益分享文案，复制后发送给同学、朋友或社区群，提醒大家用更安全、可持续的方式帮助流浪动物。</p>
   <div class="share-card">
@@ -191,10 +209,18 @@
     <li>ASPCA：People Foods to Avoid Feeding Your Pets，<a href="https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets" target="_blank" rel="noopener">https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets</a></li>
     <li>香港渔农自然护理署：Adoption Leaflet，<a href="https://www.pets.gov.hk/tc_chi/publications_and_downloads/files/Adoption_leaflet.pdf" target="_blank" rel="noopener">https://www.pets.gov.hk/tc_chi/publications_and_downloads/files/Adoption_leaflet.pdf</a></li>
   </ol>
-  <p class="muted">原创部分：报道框架、场景文案、SVG插画、救助流程、互动游戏与分享文案；公共事实与专业建议以标注来源为准。检索日期：2026年12月16日。</p>
+  <p class="muted">原创部分：现场照片与图说、报道框架、场景文案、SVG插画、救助流程、互动游戏、环境音合成与分享文案；公共事实与专业建议以标注来源为准。检索日期：2026年12月16日。</p>
 </section>
 </div>
 
+<!-- 照片放大层 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片大图">
+  <button class="lb-close" id="lbClose" type="button" aria-label="关闭">×</button>
+  <img id="lbImg" alt="" />
+  <p id="lbCap"></p>
+</div>
+
+<script src="gallery.js"></script>
 <script src="app.js"></script>
 <script src="game.js"></script>
 </body>

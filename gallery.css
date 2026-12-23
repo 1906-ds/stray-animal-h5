@@ -1,0 +1,20 @@
+/* ===== 现场影像：相册与照片放大层样式 ===== */
+  .gallery-wrap{margin:16px 0}
+  .gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 2px 14px;scrollbar-width:none}
+  .gallery::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 82%;margin:0;scroll-snap-align:center;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 24px rgba(67,49,42,.12);cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+  .shot.active{transform:translateY(-3px);box-shadow:0 16px 30px rgba(67,49,42,.18)}
+  .shot img{width:100%;height:300px;object-fit:cover;display:block;background:var(--soft)}
+  .shot figcaption{padding:12px 14px 14px;font-size:13px;color:var(--muted);line-height:1.7}
+  .shot b{display:block;color:var(--deep);font-size:14.5px;margin-bottom:4px}
+  .gallery-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}
+  .gallery-hint{font-size:12.5px;color:var(--muted)}
+  .dots{display:flex;gap:6px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:#e3cfc1;transition:.2s}
+  .dots i.on{background:var(--orange);transform:scale(1.3)}
+  .lightbox{position:fixed;inset:0;z-index:60;background:rgba(38,26,21,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px 22px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:70vh;border-radius:14px}
+  .lightbox p{color:#f7ece3;font-size:13.5px;line-height:1.8;max-width:520px}
+  .lightbox strong{color:#ffd9bd;font-size:15px}
+  .lb-close{position:absolute;top:14px;right:16px;width:38px;height:38px;border:none;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1;cursor:pointer}
