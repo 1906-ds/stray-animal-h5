@@ -7,14 +7,13 @@
 <!--
   ============================================================
   项目名称：城市流浪动物救助融合新闻 H5
-  作品形式：多文件 H5（index.html + style.css + gallery.css + app.js + gallery.js + game.js），无需构建工具
+  作品形式：多文件 H5（index.html + style.css + app.js + game.js），无需构建工具
   后期修改入口：
   1. 页面标题、导语：搜索“封面章节”
   2. 主题色：搜索“可修改主题色”
-  3. 现场照片与图说：gallery.js 里的 PHOTOS 数组
-  4. 游戏参数：搜索“GAME_CONFIG / ITEMS”
-  5. 资料来源：搜索“公开资料来源”
-  6. 救助流程：搜索“救助流程数据”
+  3. 游戏参数：搜索“GAME_CONFIG / ITEMS”
+  4. 资料来源：搜索“公开资料来源”
+  5. 救助流程：搜索“救助流程数据”
   ============================================================
 -->
 <link rel="stylesheet" href="style.css">
@@ -39,36 +38,16 @@
 <section id="cover" class="reveal in">
   <span class="eyebrow">融合新闻实验 · 动物福利 × 公共卫生 × 社区治理</span>
   <h1>街角的它们：善意如何变成有边界的科学救助</h1>
-  <p class="lead">城市流浪动物救助不只是“喂一顿饭”。它需要安全观察、医疗防疫、适龄绝育、领养评估与社区共管。本报道用现场影像、图文、流程信息图和互动游戏，梳理科学救助的基本路径。</p>
-  <svg class="hero-svg" viewBox="0 0 480 250" role="img" aria-label="救助主题插画：猫、狗、食盆和爱心">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe8d6"/><stop offset="1" stop-color="#fff8f1"/></linearGradient>
-    </defs>
-    <rect width="480" height="250" fill="url(#sky)"/>
-    <circle cx="380" cy="54" r="28" fill="#e8895b" opacity=".8"/>
-    <g transform="translate(82,92)">
-      <ellipse cx="38" cy="58" rx="38" ry="28" fill="#c98b63"/>
-      <circle cx="24" cy="32" r="18" fill="#c98b63"/>
-      <path d="M12 20 L18 6 L24 18 Z" fill="#a96f4e"/>
-      <path d="M34 18 L42 6 L45 20 Z" fill="#a96f4e"/>
-      <circle cx="19" cy="31" r="2.5" fill="#43312a"/><circle cx="31" cy="31" r="2.5" fill="#43312a"/>
-    </g>
-    <g transform="translate(260,108)">
-      <ellipse cx="42" cy="54" rx="34" ry="24" fill="#7d8b84"/>
-      <circle cx="30" cy="30" r="17" fill="#7d8b84"/>
-      <path d="M18 24 L10 12 L22 18 Z" fill="#5d6c65"/>
-      <circle cx="25" cy="29" r="2.5" fill="#43312a"/><circle cx="35" cy="29" r="2.5" fill="#43312a"/>
-    </g>
-    <g transform="translate(190,176)">
-      <path d="M28 10 C28 2 38 0 42 6 C46 0 56 2 56 10 C56 20 42 26 42 26 C42 26 28 20 28 10 Z" fill="#e8895b"/>
-    </g>
-    <ellipse cx="240" cy="196" rx="110" ry="12" fill="#f1d9ca"/>
-  </svg>
+  <p class="lead">城市流浪动物救助不只是“喂一顿饭”。它需要安全观察、医疗防疫、适龄绝育、领养评估与社区共管。本报道用图文、流程信息图和互动游戏，梳理科学救助的基本路径。</p>
+  <figure class="hero-photo">
+    <img src="https://aka.doubaocdn.com/s/QHsH57uLw9" alt="烟台领养日现场：商场中庭大屏播放领养宣传画面" />
+    <figcaption>烟台领养日现场：商场中庭的大屏和成排笼位，把领养带到人流最密的地方。图为本次报道现场记录。</figcaption>
+  </figure>
   <div class="btn-row">
-    <button class="btn" onclick="location.hash='#photos'">看现场影像</button>
+    <button class="btn" onclick="location.hash='#story'">阅读报道</button>
     <button class="btn ghost" onclick="location.hash='#game'">直接玩小猫接食</button>
   </div>
-  <p class="muted">滑动浏览 · 点开照片看大图 · 在游戏中判断科学投喂方式</p>
+  <p class="muted">滑动浏览 · 点击流程节点 · 在游戏中判断科学投喂方式</p>
 </section>
 
 <!-- ===== 现场影像：照片与图说在 gallery.js 的 PHOTOS 数组中修改 ===== -->
@@ -145,7 +124,7 @@
   </div>
 </section>
 
-<!-- ===== 新闻游戏：小猫接食（游戏参数在 app.js 的 GAME_CONFIG / ITEMS 中修改） ===== -->
+<!-- ===== 新闻游戏：小猫接食（游戏参数在 JS 的 GAME_CONFIG / ITEMS 中修改） ===== -->
 <section id="game" class="reveal">
   <span class="eyebrow">06 新闻游戏</span>
   <h2>小猫接食：街角科学投喂</h2>
@@ -209,7 +188,7 @@
     <li>ASPCA：People Foods to Avoid Feeding Your Pets，<a href="https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets" target="_blank" rel="noopener">https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets</a></li>
     <li>香港渔农自然护理署：Adoption Leaflet，<a href="https://www.pets.gov.hk/tc_chi/publications_and_downloads/files/Adoption_leaflet.pdf" target="_blank" rel="noopener">https://www.pets.gov.hk/tc_chi/publications_and_downloads/files/Adoption_leaflet.pdf</a></li>
   </ol>
-  <p class="muted">原创部分：现场照片与图说、报道框架、场景文案、SVG插画、救助流程、互动游戏、环境音合成与分享文案；公共事实与专业建议以标注来源为准。检索日期：2026年12月16日。</p>
+  <p class="muted">原创部分：报道框架、场景文案、SVG插画、救助流程、互动游戏与分享文案；公共事实与专业建议以标注来源为准。检索日期：2026年12月16日。</p>
 </section>
 </div>
 
