@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>街角的它们：流浪动物救助融合新闻H5</title>
+<!--
+  ============================================================
+  项目名称：城市流浪动物救助融合新闻 H5
+  作品形式：多文件 H5（index.html + style.css + app.js + game.js），无需构建工具
+  后期修改入口：
+  1. 页面标题、导语：搜索“封面章节”
+  2. 主题色：搜索“可修改主题色”（style.css 第 1 行）
+  3. 游戏参数：搜索“GAME_CONFIG / ITEMS”（app.js）
+  4. 资料来源：搜索“公开资料来源”
+  5. 救助流程：搜索“救助流程数据”（app.js）
+  ============================================================
+-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+<nav aria-label="H5导航">
+  <div class="nav-inner">
+    <span class="brand">街角的它们</span>
+    <a href="#story">报道观察</a>
+    <a href="#flow">救助流程</a>
+    <a href="#facts">科学常识</a>
+    <a href="#audio">声音</a>
+    <a href="#game">接食游戏</a>
+    <a href="#share">分享</a>
+  </div>
+</nav>
+
+<!-- ===== 封面章节：标题、副标题、入口按钮可在这里修改 ===== -->
+<section id="cover" class="reveal in">
+  <span class="eyebrow">融合新闻实验 · 动物福利 × 公共卫生 × 社区治理</span>
+  <h1>街角的它们：善意如何变成有边界的科学救助</h1>
+  <p class="lead">城市流浪动物救助不只是“喂一顿饭”。它需要安全观察、医疗防疫、适龄绝育、领养评估与社区共管。本报道用图文、流程信息图和互动游戏，梳理科学救助的基本路径。</p>
+  <svg class="hero-svg" viewBox="0 0 480 250" role="img" aria-label="救助主题插画：猫、狗、食盆和爱心">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe8d6"/><stop offset="1" stop-color="#fff8f1"/></linearGradient>
+    </defs>
+    <rect width="480" height="250" fill="url(#sky)"/>
+    <circle cx="380" cy="54" r="28" fill="#e8895b" opacity=".8"/>
+    <g transform="translate(82,92)">
+      <ellipse cx="38" cy="58" rx="38" ry="28" fill="#c98b63"/>
+      <circle cx="24" cy="32" r="18" fill="#c98b63"/>
+      <path d="M12 20 L18 6 L24 18 Z" fill="#a96f4e"/>
+      <path d="M34 18 L42 6 L45 20 Z" fill="#a96f4e"/>
+      <circle cx="19" cy="31" r="2.5" fill="#43312a"/><circle cx="31" cy="31" r="2.5" fill="#43312a"/>
+    </g>
+    <g transform="translate(260,108)">
+      <ellipse cx="42" cy="54" rx="34" ry="24" fill="#7d8b84"/>
+      <circle cx="30" cy="30" r="17" fill="#7d8b84"/>
+      <path d="M18 24 L10 12 L22 18 Z" fill="#5d6c65"/>
+      <circle cx="25" cy="29" r="2.5" fill="#43312a"/><circle cx="35" cy="29" r="2.5" fill="#43312a"/>
+    </g>
+    <g transform="translate(190,176)">
+      <path d="M28 10 C28 2 38 0 42 6 C46 0 56 2 56 10 C56 20 42 26 42 26 C42 26 28 20 28 10 Z" fill="#e8895b"/>
+    </g>
+    <ellipse cx="240" cy="196" rx="110" ry="12" fill="#f1d9ca"/>
+  </svg>
+  <div class="btn-row">
+    <button class="btn" onclick="location.hash='#story'">阅读报道</button>
+    <button class="btn ghost" onclick="location.hash='#game'">直接玩小猫接食</button>
+  </div>
+  <p class="muted">滑动浏览 · 点击流程节点 · 在游戏中判断科学投喂方式</p>
+</section>
+
+<!-- ===== 报道观察：正文与热点提示可在这里修改 ===== -->
+<section id="story" class="reveal">
+  <span class="eyebrow">01 图文报道</span>
+  <h2>善意需要边界，救助需要流程</h2>
+  <p>城市里的流浪动物问题，既是动物福利议题，也关系公共卫生、社区秩序和邻里协商。一次性投喂可能缓解眼前饥饿，却难以减少无序繁殖、疾病传播和社区矛盾；可持续的救助，应当把安全、防疫、绝育、领养和社区连接纳入同一套流程。</p>
+  <p>《中华人民共和国动物防疫法》第三十条提到，街道办事处、乡级人民政府组织协调居民委员会、村民委员会，做好本辖区流浪犬、猫的控制和处置，防止疫病传播。这说明流浪动物治理并非单个爱心人士的责任，而需要社区、物业、专业组织和志愿者共同参与。</p>
+  <div class="hotspots" aria-label="救助话题热点">
+    <button class="hotspot" data-tip="安全优先：遇到陌生流浪动物，不要突然靠近、追逐或强行抱走；先远距离观察状态和环境。">① 安全优先</button>
+    <button class="hotspot" data-tip="防疫意识：家养犬只需按规定定期免疫狂犬病疫苗；流浪动物的医疗、疫苗和驱虫应由专业人员评估。">② 防疫意识</button>
+    <button class="hotspot" data-tip="社区共管：国际经验中的 TNR/TNVR 通常包括抓捕、绝育、疫苗、评估领养或放归，并需要持续记录与社区支持。">③ 社区共管</button>
+    <div class="tip-panel" id="tipPanel">
+      <strong>点击上方按钮，查看三个救助关键词。</strong>
+      <p class="muted">本 H5 为课程融合新闻实验，社区场景为教学性呈现；公共法律与专业资料见页末来源。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 救助流程数据：步骤标题与说明可在这里修改 ===== -->
+<section id="flow" class="reveal">
+  <span class="eyebrow">02 流程信息图</span>
+  <h2>一次规范救助通常经过哪些步骤？</h2>
+  <p>下方流程不是固定模板，而是帮助读者理解：救助对象不同，优先级也会不同。受伤、病弱、幼崽或具有攻击性的动物，应优先联系专业救助、动物诊疗机构或社区工作人员。</p>
+  <div class="steps" id="stepList"></div>
+</section>
+
+<section id="facts" class="reveal">
+  <span class="eyebrow">03 科学常识</span>
+  <h2>哪些做法可行，哪些需要避免？</h2>
+  <div class="fact-grid">
+    <div class="card good">
+      <h3>可以提供什么</h3>
+      <p>清洁饮水、合格的犬猫粮或宠物专用零食；天气恶劣时提供临时避风位置；发现需要帮助的动物后，记录位置、状态和照片，便于后续联系专业人员。</p>
+    </div>
+    <div class="card bad">
+      <h3>不要投喂什么</h3>
+      <p>巧克力、咖啡和咖啡因、洋葱、大蒜、葡萄和葡萄干、木糖醇、酒精、高盐高油剩饭等不适合作为宠物食物；牛奶和乳制品也可能造成腹泻等消化不适。</p>
+    </div>
+    <div class="card good">
+      <h3>领养之前要评估什么</h3>
+      <p>家庭成员是否共识、居住条件是否允许、时间和经济是否稳定、是否能接受免疫、驱虫、绝育和日常照护。领养替代购买，不等于无条件或冲动领养。</p>
+    </div>
+  </div>
+</section>
+
+<section id="audio" class="reveal">
+  <span class="eyebrow">04 声音片段</span>
+  <h2>听见街角救助的安静时刻</h2>
+  <p>下方环境音由浏览器实时合成：以五声音阶的轻柔音型配合低幅风声，烘托社区救助的安静氛围。它不是现场采访录音，也不包含动物叫声或诊疗信息，因此不依赖任何音频文件。</p>
+  <div class="audio-box" id="audioBox">
+    <div class="wave" id="waveBars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <h3 style="color:#fff">社区救助环境音（实时合成）</h3>
+    <p>点击下方按钮开始播放，再次点击暂停；音量控制在轻柔背景级。</p>
+    <button class="audio-btn" id="ambBtn" type="button">
+      <span class="audio-icon" id="ambIcon">▶</span><span id="ambText">播放环境音</span>
+    </button>
+    <p class="audio-note" id="ambNote">音频由 Web Audio API 在本地实时生成，不加载任何网络音频资源。</p>
+  </div>
+</section>
+
+<!-- ===== 新闻游戏：小猫接食（游戏参数在 app.js 的 GAME_CONFIG / ITEMS 中修改） ===== -->
+<section id="game" class="reveal">
+  <span class="eyebrow">05 新闻游戏</span>
+  <h2>小猫接食：街角科学投喂</h2>
+  <p>你是这只街角小猫的“临时投喂人”。拖动猫咪接住猫粮、清水等安全食物；巧克力、洋葱、葡萄、牛奶等会扣掉一颗爱心。60 秒内看看你能接多少。</p>
+
+  <div class="game-shell">
+    <div class="hud">
+      <span>得分<strong id="scoreVal">0</strong></span>
+      <span>爱心<strong id="lifeVal">❤❤❤</strong></span>
+      <span>加成<strong id="comboVal">×1</strong></span>
+      <span>剩余<strong id="timeVal">60</strong>s</span>
+    </div>
+
+    <div class="game-stage">
+      <canvas id="gameCanvas" width="360" height="470" aria-label="小猫接食游戏画面"></canvas>
+      <div class="game-overlay" id="startOverlay">
+        <h3>小猫接食 · 规则</h3>
+        <div class="legend">
+          <span class="chip good">接住：猫粮 / 清水 / 罐头 / 冻干</span>
+          <span class="chip bad">避开：巧克力 / 洋葱 / 葡萄 / 牛奶 / 木糖醇</span>
+        </div>
+        <p>拖动小猫或按住下方按钮移动，60 秒内尽量多接安全食物。</p>
+        <button class="btn" id="startBtn" type="button">开始游戏</button>
+      </div>
+      <div class="game-overlay hidden" id="overOverlay">
+        <h3 id="overTitle">时间到</h3>
+        <p id="overText"></p>
+        <button class="btn" id="againBtn" type="button">再玩一次</button>
+      </div>
+    </div>
+
+    <div class="pad">
+      <button class="pad-btn" id="padLeft" type="button" aria-label="向左移动">◀</button>
+      <button class="pad-btn" id="padRight" type="button" aria-label="向右移动">▶</button>
+    </div>
+    <p class="tip-line" id="tipLine">接住食物时，这里会显示对应的科学投喂提示。</p>
+  </div>
+</section>
+
+<section id="share" class="reveal">
+  <span class="eyebrow">06 社交传播</span>
+  <h2>把科学救助观点分享出去</h2>
+  <p>点击按钮可生成一段公益分享文案，复制后发送给同学、朋友或社区群，提醒大家用更安全、可持续的方式帮助流浪动物。</p>
+  <div class="share-card">
+    <div class="quote" id="shareQuote">“如果你也想帮助街角的它们：科学投喂、注意防疫、适龄绝育，用领养替代购买。”</div>
+  </div>
+  <div class="btn-row">
+    <button class="btn" id="genQuote">换一句分享语</button>
+    <button class="btn ghost" id="shareBtn">分享 / 复制文案</button>
+  </div>
+</section>
+
+<!-- ===== 公开资料来源：新增或替换来源链接时修改这里 ===== -->
+<section id="sources" class="reveal">
+  <span class="eyebrow">资料来源与原创说明</span>
+  <h2>公开资料标注</h2>
+  <ol class="sources">
+    <li>中国人大网：《中华人民共和国动物防疫法》第三十条，<a href="http://www.npc.gov.cn/c2/c30834/202101/t20210122_309854.html" target="_blank" rel="noopener">http://www.npc.gov.cn/c2/c30834/202101/t20210122_309854.html</a></li>
+    <li>WOAH（世界动物卫生组织相关标准资料）：Free-roaming dog population management，<a href="https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/current/en_chapitre_aw_stray_dog.htm" target="_blank" rel="noopener">https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/current/en_chapitre_aw_stray_dog.htm</a></li>
+    <li>上海市嘉定区人民政府：《破解流浪猫治理难题，这份“软法指引”超暖心》，<a href="https://www.jiading.gov.cn/xinwen/jddt1/shxw/content_944802" target="_blank" rel="noopener">https://www.jiading.gov.cn/xinwen/jddt1/shxw/content_944802</a></li>
+    <li>ASPCA：People Foods to Avoid Feeding Your Pets，<a href="https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets" target="_blank" rel="noopener">https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets</a></li>
+    <li>香港渔农自然护理署：Adoption Leaflet，<a href="https://www.pets.gov.hk/tc_chi/publications_and_downloads/files/Adoption_leaflet.pdf" target="_blank" rel="noopener">https://www.pets.gov.hk/tc_chi/publications_and_downloads/files/Adoption_leaflet.pdf</a></li>
+  </ol>
+  <p class="muted">原创部分：报道框架、场景文案、SVG插画、救助流程、互动游戏与分享文案；公共事实与专业建议以标注来源为准。检索日期：2026年12月16日。</p>
+</section>
+</div>
+
+<script src="app.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
