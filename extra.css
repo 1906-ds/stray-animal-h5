@@ -4,15 +4,15 @@
    ============================================================ */
 
 /* ---------- 02 现场短片 ---------- */
-.clip-wrap{position:relative;margin:16px 0 10px;border-radius:24px;overflow:hidden;background:#1b1411;box-shadow:var(--shadow)}
-.clip-wrap video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:78vh;object-fit:contain;background:#1b1411}
+.clip-wrap{position:relative;width:86%;max-width:320px;margin:16px auto 8px;border-radius:24px;overflow:hidden;background:#1b1411;box-shadow:var(--shadow)}
+.clip-wrap video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:70vh;object-fit:contain;background:#1b1411}
 .clip-layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(27,20,17,.12),rgba(27,20,17,.48));transition:opacity .35s ease}
 .clip-layer.gone{opacity:0;pointer-events:none}
 .clip-play{width:74px;height:74px;transform:translateY(-26px);border:0;border-radius:50%;background:var(--orange);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;box-shadow:0 12px 26px rgba(0,0,0,.34);transition:transform .2s ease}
 .clip-play:hover{transform:translateY(-26px) scale(1.06)}
 .clip-play:active{transform:translateY(-26px) scale(.96)}
-.clip-tip{position:absolute;left:0;right:0;bottom:15%;text-align:center;color:#fff;font-size:13px;letter-spacing:.06em;text-shadow:0 2px 6px rgba(0,0,0,.45)}
-.clip-meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.clip-tip{position:absolute;left:0;right:0;bottom:15%;text-align:center;color:#fff;font-size:12px;letter-spacing:.06em;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.clip-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 4px}
 .clip-meta span{font-size:12px;color:var(--deep);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
 .clip-caption{font-size:12.5px;color:var(--muted);line-height:1.7;margin:8px 0 0}
 .clip-caption b{color:var(--deep)}
