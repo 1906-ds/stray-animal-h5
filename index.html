@@ -10,15 +10,19 @@
   作品形式：多文件 H5（index.html + style.css + app.js + game.js），无需构建工具
   后期修改入口：
   1. 页面标题、导语：搜索“封面章节”
+  1b. 现场短片：搜索“现场短片”（<video> 的 src 与 poster）
   2. 主题色：搜索“可修改主题色”
   3. 封面主图：搜索“封面主图”（照片直链在 <img src>）
   4. 现场照片与图说：gallery.js 里的 PHOTOS 数组
   5. 游戏参数：搜索“GAME_CONFIG / ITEMS”
   6. 资料来源：搜索“公开资料来源”
+  7. 数据观察的数值：charts.js 顶部的 DATA
+  8. 图表与短片样式：extra.css
   ============================================================
 -->
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <div class="phone">
@@ -26,9 +30,10 @@
   <div class="nav-inner">
     <span class="brand">街角的它们</span>
     <a href="#photos">现场影像</a>
+    <a href="#clip">现场短片</a>
     <a href="#story">报道观察</a>
     <a href="#flow">救助流程</a>
-    <a href="#facts">科学常识</a>
+    <a href="#data">数据观察</a>
     <a href="#audio">声音</a>
     <a href="#game">接食游戏</a>
     <a href="#share">分享</a>
@@ -39,7 +44,7 @@
 <section id="cover" class="reveal in">
   <span class="eyebrow">融合新闻实验 · 动物福利 × 公共卫生 × 社区治理</span>
   <h1>街角的它们：善意如何变成有边界的科学救助</h1>
-  <p class="lead">城市流浪动物救助不只是“喂一顿饭”。它需要安全观察、医疗防疫、适龄绝育、领养评估与社区共管。本报道用现场影像、图文、流程信息图和互动游戏，梳理科学救助的基本路径。</p>
+  <p class="lead">城市流浪动物救助不只是“喂一顿饭”。它需要安全观察、医疗防疫、适龄绝育、领养评估与社区共管。本报道用现场影像、原创短片、数据图表、流程信息图和互动游戏，梳理科学救助的基本路径。</p>
   <figure class="hero-photo">
     <img src="https://aka.doubaocdn.com/s/QHsH57uLw9" alt="烟台领养日现场：商场中庭大屏播放领养宣传画面" />
     <figcaption>烟台领养日现场：商场中庭的大屏和成排笼位，把领养带到人流最密的地方。图为本次报道现场记录。</figcaption>
@@ -47,8 +52,9 @@
   <div class="btn-row">
     <button class="btn" onclick="location.hash='#photos'">看现场影像</button>
     <button class="btn ghost" onclick="location.hash='#game'">直接玩小猫接食</button>
+    <button class="btn ghost" onclick="location.hash='#clip'">看 37 秒短片</button>
   </div>
-  <p class="muted">滑动浏览 · 点击流程节点 · 在游戏中判断科学投喂方式</p>
+  <p class="muted">滑动浏览 · 点击图表看解读 · 在游戏中判断科学投喂方式</p>
 </section>
 
 <!-- ===== 现场影像：照片与图说在 gallery.js 的 PHOTOS 数组中修改 ===== -->
@@ -66,9 +72,32 @@
   <p class="muted">图片说明：现场影像由课程实践记录整理，未对动物做追逐、抱持等干扰性拍摄；涉及伤情与用药的画面仅作记录，具体处置应由执业兽医判断。若其中包含他人拍摄的照片，请在此处补充署名。</p>
 </section>
 
+<!-- ===== 现场短片：视频地址与封面图在 clipVideo 的 src / poster 中修改 ===== -->
+<section id="clip" class="reveal">
+  <span class="eyebrow">02 现场短片</span>
+  <h2>37 秒，走完一趟街角救助</h2>
+  <p>这条短片由本次报道的现场照片剪辑而成：按“发现—观察—救助—领养”的顺序串起九个片段，配上现场文字卡与合成的环境声。它不能代替现场采访，但能把散落的照片连成一条可以看下去的线。</p>
+  <div class="clip-wrap">
+    <video id="clipVideo" playsinline preload="metadata" controls
+           poster="https://aka.doubaocdn.com/s/5Z03VRrMkf"
+           aria-label="街角的它们现场短片，37 秒">
+      <source src="https://aka.doubaocdn.com/s/aAyuAaH06N" type="video/mp4">
+      你的浏览器暂不支持视频播放，可直接观看下方的现场照片。
+    </video>
+    <div class="clip-layer" id="clipLayer">
+      <button class="clip-play" id="clipPlay" type="button" aria-label="播放短片">▶</button>
+      <span class="clip-tip">点击播放 · 37 秒 / 竖版 720×1280</span>
+    </div>
+  </div>
+  <div class="clip-meta">
+    <span>9 个片段</span><span>37 秒</span><span>图片蒙太奇</span><span>含字幕与环境声</span>
+  </div>
+  <p class="clip-caption"><b>创作说明：</b>画面为本次报道拍摄的现场照片，剪辑、字幕、转场与背景环境声均为原创；没有使用他人的影视素材，也没有使用网络音乐。声音为程序合成的五声音阶与风声，仅作氛围铺垫，不含动物叫声与诊疗信息。竖版比例适配手机全屏观看。</p>
+</section>
+
 <!-- ===== 报道观察：正文与热点提示可在这里修改 ===== -->
 <section id="story" class="reveal">
-  <span class="eyebrow">02 图文报道</span>
+  <span class="eyebrow">03 图文报道</span>
   <h2>善意需要边界，救助需要流程</h2>
   <p>城市里的流浪动物问题，既是动物福利议题，也关系公共卫生、社区秩序和邻里协商。一次性投喂可能缓解眼前饥饿，却难以减少无序繁殖、疾病传播和社区矛盾；可持续的救助，应当把安全、防疫、绝育、领养和社区连接纳入同一套流程。</p>
   <p>《中华人民共和国动物防疫法》第三十条提到，街道办事处、乡级人民政府组织协调居民委员会、村民委员会，做好本辖区流浪犬、猫的控制和处置，防止疫病传播。这说明流浪动物治理并非单个爱心人士的责任，而需要社区、物业、专业组织和志愿者共同参与。</p>
@@ -85,14 +114,14 @@
 
 <!-- ===== 救助流程数据：步骤标题与说明可在这里修改 ===== -->
 <section id="flow" class="reveal">
-  <span class="eyebrow">03 流程信息图</span>
+  <span class="eyebrow">04 流程信息图</span>
   <h2>一次规范救助通常经过哪些步骤？</h2>
   <p>下方流程不是固定模板，而是帮助读者理解：救助对象不同，优先级也会不同。受伤、病弱、幼崽或具有攻击性的动物，应优先联系专业救助、动物诊疗机构或社区工作人员。</p>
   <div class="steps" id="stepList"></div>
 </section>
 
 <section id="facts" class="reveal">
-  <span class="eyebrow">04 科学常识</span>
+  <span class="eyebrow">05 科学常识</span>
   <h2>哪些做法可行，哪些需要避免？</h2>
   <div class="fact-grid">
     <div class="card good">
@@ -110,8 +139,61 @@
   </div>
 </section>
 
+<!-- ===== 数据观察：大数字写在下方，图表数值在 charts.js 的 DATA 中修改 ===== -->
+<section id="data" class="reveal">
+  <span class="eyebrow">06 数据观察</span>
+  <h2>这些问题有多大？用三组数字看量级</h2>
+  <p>关于流浪动物，最常见的是体感：好像越来越多。要把体感变成可以讨论的问题，需要先看几组公开数据。下面三个数字来自不同年份、不同统计口径，不能相加，也不能直接比较，但它们共同指向一件事：<b>救助的需求量，远大于救助点的笼位</b>。</p>
+
+  <div class="num-grid">
+    <div class="num-card">
+      <b>12,411<i>万只</i></b>
+      <span>2024 年我国城镇宠物犬猫总量，其中犬 5258 万只、猫 7153 万只，较 2023 年增长 2.1%。</span>
+      <em>来源：《2025 年中国宠物行业白皮书（消费报告）》，光明网转引</em>
+    </div>
+    <div class="num-card">
+      <b>5,300<i>万只</i></b>
+      <span>2021 年我国流浪猫数量的媒体估算，遗弃与走失是主要成因，多数未绝育。</span>
+      <em>来源：华西都市报报道</em>
+    </div>
+    <div class="num-card">
+      <b>544<i>万只/年</i></b>
+      <span>研究估算我国每年被遗弃的家猫数量上限，约占家猫总数的近十分之一。</span>
+      <em>来源：《兽类学报》综述转引 Fu et al.(2024)</em>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-head"><h3>图 1　城镇宠物犬猫数量（2024）</h3><small>单位：万只</small></div>
+    <div id="chartDogCat"></div>
+    <p class="chart-detail" data-for="chartDogCat">点击柱形，看这一组数字意味着什么。</p>
+    <p class="chart-src">数据来源：《2025 年中国宠物行业白皮书（消费报告）》，光明网 2025-01-18 转引。</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-head"><h3>图 2　家猫住在哪里</h3><small>单位：万只</small></div>
+    <div class="legend-row">
+      <span><i style="background:#e8895b"></i>城镇家猫</span>
+      <span><i style="background:#5f8b7e"></i>乡村家猫</span>
+      <span><i style="background:#f7ece4;border:1px dashed #c9a58e"></i>其中散养</span>
+    </div>
+    <div id="chartHomeCat"></div>
+    <p class="chart-detail" data-for="chartHomeCat">点击条形，看这一组数字与救助的关系。</p>
+    <p class="chart-src">数据来源：Fu et al.(2024) 基于近万份问卷的估计，《兽类学报》综述转引；散养为其中一部分，与上两条不可相加。</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-head"><h3>图 3　宠物从哪里来（2024，多选）</h3><small>单位：%</small></div>
+    <div id="chartFromWhere"></div>
+    <p class="chart-detail" data-for="chartFromWhere">点击条形，看这一组比例与领养的关系。</p>
+    <p class="chart-src">数据来源：同图 1。该题为多选题，各项占比合计超过 100%；“领养机构”“捡获流浪动物”“自行繁育”三项原文只给出“均低于 20%”，故图中以虚线表示区间上限，未虚构具体数值。</p>
+  </div>
+
+  <p class="data-note"><b>怎么读这组数据：</b>犬猫总量说明“养”的基数很大，遗弃与散养的比例说明“弃”和“繁”的入口没有关上，而领养占比偏低说明“接”的出口太窄。救助点能做的，是在这条链路的末端兜住一小部分；真正减少流浪动物的，是前端的不遗弃、不绝育不散养、以及愿意领养的人变多。</p>
+</section>
+
 <section id="audio" class="reveal">
-  <span class="eyebrow">05 声音片段</span>
+  <span class="eyebrow">07 声音片段</span>
   <h2>听见街角救助的安静时刻</h2>
   <p>下方环境音由浏览器实时合成：以五声音阶的轻柔音型配合低幅风声，烘托社区救助的安静氛围。它不是现场采访录音，也不包含动物叫声或诊疗信息，因此不依赖任何音频文件。</p>
   <div class="audio-box" id="audioBox">
@@ -127,7 +209,7 @@
 
 <!-- ===== 新闻游戏：小猫接食（游戏参数在 JS 的 GAME_CONFIG / ITEMS 中修改） ===== -->
 <section id="game" class="reveal">
-  <span class="eyebrow">06 新闻游戏</span>
+  <span class="eyebrow">08 新闻游戏</span>
   <h2>小猫接食：街角科学投喂</h2>
   <p>你是这只街角小猫的“临时投喂人”。拖动猫咪接住猫粮、清水等安全食物；巧克力、洋葱、葡萄、牛奶等会扣掉一颗爱心。60 秒内看看你能接多少。</p>
 
@@ -166,7 +248,7 @@
 </section>
 
 <section id="share" class="reveal">
-  <span class="eyebrow">07 社交传播</span>
+  <span class="eyebrow">09 社交传播</span>
   <h2>把科学救助观点分享出去</h2>
   <p>点击按钮可生成一段公益分享文案，复制后发送给同学、朋友或社区群，提醒大家用更安全、可持续的方式帮助流浪动物。</p>
   <div class="share-card">
@@ -188,8 +270,11 @@
     <li>上海市嘉定区人民政府：《破解流浪猫治理难题，这份“软法指引”超暖心》，<a href="https://www.jiading.gov.cn/xinwen/jddt1/shxw/content_944802" target="_blank" rel="noopener">https://www.jiading.gov.cn/xinwen/jddt1/shxw/content_944802</a></li>
     <li>ASPCA：People Foods to Avoid Feeding Your Pets，<a href="https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets" target="_blank" rel="noopener">https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets</a></li>
     <li>香港渔农自然护理署：Adoption Leaflet，<a href="https://www.pets.gov.hk/tc_chi/publications_and_downloads/files/Adoption_leaflet.pdf" target="_blank" rel="noopener">https://www.pets.gov.hk/tc_chi/publications_and_downloads/files/Adoption_leaflet.pdf</a></li>
+    <li>光明网转引《2025 年中国宠物行业白皮书（消费报告）》：2024 年城镇宠物犬猫 12411 万只、宠物来源占比，<a href="https://legal.gmw.cn/2025-01/18/content_37805108.htm" target="_blank" rel="noopener">https://legal.gmw.cn/2025-01/18/content_37805108.htm</a></li>
+    <li>华西都市报：我国流浪猫数量与成因报道（2026-11-24），<a href="https://e.thecover.cn/shtml/hxdsb/20261124/254610.shtml" target="_blank" rel="noopener">https://e.thecover.cn/shtml/hxdsb/20261124/254610.shtml</a></li>
+    <li>《兽类学报》综述（转引 Fu et al., 2024 关于中国家猫数量、散养与遗弃的估算），<a href="https://t4.sciengine.com/ATS/doi/10.16829/j.slxb.150967" target="_blank" rel="noopener">https://t4.sciengine.com/ATS/doi/10.16829/j.slxb.150967</a></li>
   </ol>
-  <p class="muted">原创部分：现场照片与图说、报道框架、场景文案、救助流程、互动游戏、环境音合成与分享文案；公共事实与专业建议以标注来源为准。检索日期：2026年12月16日。</p>
+  <p class="muted">原创部分：现场照片与图说、原创短片（照片蒙太奇剪辑、字幕与合成环境声）、报道框架、场景文案、救助流程、数据图表（依据上述公开数据自绘）、互动游戏与分享文案；公共事实、法律条文与专业建议以标注来源为准，第 6—8 条数据为媒体或期刊转引，已在图表下注明。检索日期：2026年12月23日。</p>
 </section>
 </div>
 
@@ -200,6 +285,7 @@
   <p id="lbCap"></p>
 </div>
 
+<script src="charts.js"></script>
 <script src="gallery.js"></script>
 <script src="app.js"></script>
 <script src="game.js"></script>
