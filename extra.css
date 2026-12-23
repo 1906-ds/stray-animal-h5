@@ -5,7 +5,7 @@
 
 /* ---------- 02 现场短片 ---------- */
 .clip-wrap{position:relative;margin:16px 0 10px;border-radius:24px;overflow:hidden;background:#1b1411;box-shadow:var(--shadow)}
-.clip-wrap video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:64vh;object-fit:cover;background:#1b1411}
+.clip-wrap video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:78vh;object-fit:contain;background:#1b1411}
 .clip-layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(27,20,17,.12),rgba(27,20,17,.48));transition:opacity .35s ease}
 .clip-layer.gone{opacity:0;pointer-events:none}
 .clip-play{width:74px;height:74px;transform:translateY(-26px);border:0;border-radius:50%;background:var(--orange);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;box-shadow:0 12px 26px rgba(0,0,0,.34);transition:transform .2s ease}
